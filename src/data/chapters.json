@@ -1,0 +1,15 @@
+[
+  { "_note": "SAMPLE CONTENT - the three homepage chapters. Stats marked * are illustrative.",
+    "number": "01", "title": "Real Estate", "slug": "real-estate", "to": "/real-estate",
+    "text": "We acquire land with patience and due diligence, then shape it into addresses people are proud of — villas, plots and investment-grade homes across Islamabad.",
+    "stat": "120+", "statLabel": "Kanals acquired*",
+    "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=70" },
+  { "number": "02", "title": "Construction", "slug": "construction", "to": "/construction",
+    "text": "From grey structure to turnkey finish, our site teams build with engineering discipline, transparent timelines and materials we would choose for our own homes.",
+    "stat": "1.2M", "statLabel": "Sq ft delivered*",
+    "image": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=70" },
+  { "number": "03", "title": "Government Projects", "slug": "government", "to": "/government",
+    "text": "Roads, drainage and public buildings delivered to specification for public-sector clients — on budget, on record and built for decades of daily use.",
+    "stat": "35+", "statLabel": "Public contracts*",
+    "image": "https://images.unsplash.com/photo-1626885930974-4b69aa21bbf9?auto=format&fit=crop&w=1600&q=70" }
+]

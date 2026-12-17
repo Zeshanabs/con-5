@@ -1,0 +1,30 @@
+{
+  "_note": "SITE-WIDE TEXT & CONTACTS. Edit freely. showreelUrl is a PLACEHOLDER - replace with the official showreel (MP4 URL or a YouTube embed URL).",
+  "company": "Kharal's Ventures (SMC-Private) Limited",
+  "shortName": "Kharal's Ventures",
+  "phone": "0334-2222661",
+  "phoneIntl": "+923342222661",
+  "whatsapp": "923342222661",
+  "email": "info@kharalsventures.com",
+  "addresses": ["J Block, Gulberg Residencia, Islamabad", "DHA-2, Islamabad"],
+  "showreelUrl": "https://www.youtube-nocookie.com/embed/ScMzIvxBSi4?autoplay=1&rel=0&modestbranding=1",
+  "showreelType": "youtube",
+  "heroPoster": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=70",
+  "ctaImage": "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1600&q=70",
+  "manifesto": "We buy land with care, build with discipline and deliver homes, buildings and public works that stand for generations.",
+  "socials": [
+    { "label": "Facebook", "href": "https://facebook.com/", "icon": "facebook" },
+    { "label": "Instagram", "href": "https://instagram.com/", "icon": "instagram" },
+    { "label": "LinkedIn", "href": "https://linkedin.com/", "icon": "linkedin" },
+    { "label": "YouTube", "href": "https://youtube.com/", "icon": "youtube" }
+  ],
+  "nav": [
+    { "label": "Home", "to": "/", "image": "https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?auto=format&fit=crop&w=1600&q=70" },
+    { "label": "About", "to": "/about", "image": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1600&q=70" },
+    { "label": "Real Estate", "to": "/real-estate", "image": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=70" },
+    { "label": "Construction", "to": "/construction", "image": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=70" },
+    { "label": "Govt. Projects", "to": "/government", "image": "https://images.unsplash.com/photo-1465447142348-e9952c393450?auto=format&fit=crop&w=1600&q=70" },
+    { "label": "Works", "to": "/works", "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=70" },
+    { "label": "Contact", "to": "/contact", "image": "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1600&q=70" }
+  ]
+}

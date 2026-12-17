@@ -1,0 +1,6 @@
+[
+  { "_note": "SAMPLE NUMBERS (marked *) - replace with verified figures before launch.", "value": 85, "suffix": "+", "label": "Projects*" },
+  { "value": 1.2, "decimals": 1, "suffix": "M", "label": "Sq ft*" },
+  { "value": 400, "suffix": "+", "label": "Clients*" },
+  { "value": 15, "suffix": "", "label": "Years*" }
+]

@@ -1,0 +1,141 @@
+/* Global styles. Brand colours come from tailwind.config.js (theme.extend.colors).
+   If you change a brand hex there, also update the few raw hex values below (marked BRAND). */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-ink text-ivory font-body antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: #AA784E; color: #F6F1E7; } /* BRAND */
+  img { max-width: 100%; display: block; }
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 2px solid #C99A6B; /* BRAND light bronze focus ring */
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1600px] px-5 md:px-10 lg:px-14; }
+  .eyebrow { @apply text-[11px] md:text-xs font-semibold uppercase tracking-eyebrow text-bronze; }
+  .display { @apply font-display font-extrabold uppercase; }
+
+  /* Outlined display words (transparent fill, ~2px ivory line).
+     Drawn with an SVG morphology filter (defined in src/components/OutlineFilters.jsx) instead of
+     -webkit-text-stroke, because Montserrat's overlapping contours (e.g. the "A" crossbar) show through strokes. */
+  .outline-text { color: #F6F1E7; filter: url(#kv-outline-ivory); }        /* BRAND ivory */
+  .outline-text-bronze { color: #AA784E; filter: url(#kv-outline-bronze); } /* BRAND bronze */
+
+  /* Outline word that fills on scroll: two stacked layers, the fill layer is clipped */
+  .fill-word { position: relative; display: inline-block; }
+  .fill-word__fill {
+    position: absolute; inset: 0; color: #F6F1E7; filter: none;
+    clip-path: inset(0 100% 0 0);
+    pointer-events: none;
+  }
+  .fill-word--bronze .fill-word__fill { color: #AA784E; }
+
+  /* Masks used for line reveals */
+  .line-mask { display: block; overflow: hidden; padding-bottom: 0.04em; margin-bottom: -0.04em; }
+  .line-inner { display: block; will-change: transform; }
+
+  /* Image frames: the inner image scales 1.2 -> 1 on enter */
+  .frame { position: relative; overflow: hidden; background: #082B36; }
+  .frame > img { width: 100%; height: 100%; object-fit: cover; transform-origin: center; }
+
+  .btn-line {
+    @apply relative inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-ivory;
+  }
+  .btn-line::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px;
+    background: currentColor; transform-origin: right; transform: scaleX(0.35);
+    transition: transform .6s cubic-bezier(.19,1,.22,1);
+  }
+  .btn-line:hover::after, .btn-line:focus-visible::after { transform-origin: left; transform: scaleX(1); }
+
+  .grain::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ---------- Custom cursor (desktop, fine pointer, motion allowed) ---------- */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor: text !important; }
+.cursor { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; width: 0; height: 0; }
+.cursor__dot {
+  position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  background: #AA784E; /* BRAND */
+  box-shadow: 0 0 0 0 rgba(170,120,78,0);
+  display: flex; align-items: center; justify-content: center;
+  transition: width .45s cubic-bezier(.19,1,.22,1), height .45s cubic-bezier(.19,1,.22,1), background-color .3s, box-shadow .45s, opacity .3s;
+}
+.cursor__label {
+  font: 700 10px/1 Montserrat, sans-serif; letter-spacing: .24em; color: #F6F1E7;
+  opacity: 0; transform: scale(.6); transition: opacity .25s, transform .45s cubic-bezier(.19,1,.22,1);
+  padding-left: .24em;
+}
+.cursor.is-link .cursor__dot { width: 44px; height: 44px; background: rgba(170,120,78,.18); box-shadow: inset 0 0 0 1px #C99A6B; }
+.cursor.is-label .cursor__dot {
+  width: 96px; height: 96px; background: rgba(170,120,78,.92);
+  box-shadow: 0 0 0 14px rgba(170,120,78,.16), 0 0 60px 10px rgba(170,120,78,.35);
+}
+.cursor.is-label .cursor__label { opacity: 1; transform: scale(1); }
+.cursor.is-hidden .cursor__dot { opacity: 0; }
+
+/* Marquee */
+.marquee-track { display: flex; width: max-content; will-change: transform; }
+
+/* Horizontal reel fallback (mobile + reduced motion): native swipe */
+@layer components {
+  .reel-native { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .reel-native::-webkit-scrollbar { display: none; }
+  .reel-native > * { scroll-snap-align: start; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Floating label fields */
+.field { position: relative; }
+.field__input {
+  width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(246,241,231,.25);
+  padding: 1.75rem 0 .75rem; font-size: 1.125rem; color: #F6F1E7; border-radius: 0;
+  transition: border-color .4s;
+}
+.field__input:focus { outline: none; border-color: #AA784E; }
+.field__input:focus-visible { outline: none; }
+.field__label {
+  position: absolute; left: 0; top: 1.75rem; font-size: 1.125rem; color: rgba(246,241,231,.55);
+  pointer-events: none; transform-origin: left top;
+  transition: transform .5s cubic-bezier(.19,1,.22,1), color .3s, letter-spacing .5s;
+}
+.field__input:focus + .field__label,
+input.field__input:not(:placeholder-shown) + .field__label,
+textarea.field__input:not(:placeholder-shown) + .field__label,
+.field__input[data-filled="true"] + .field__label {
+  transform: translateY(-1.45rem) scale(.62); color: #C99A6B; letter-spacing: .2em;
+}
+.field__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #AA784E; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.19,1,.22,1); }
+.field__input:focus ~ .field__bar { transform: scaleX(1); }
+select.field__input option { background: #082B36; color: #F6F1E7; }
+textarea.field__input { resize: vertical; min-height: 140px; }
+
+.skip-link { position: fixed; left: 1rem; top: -100px; z-index: 10000; background: #AA784E; color: #F6F1E7; padding: .75rem 1rem; font-weight: 600; }
+.skip-link:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .2s !important; scroll-behavior: auto !important; }
+}

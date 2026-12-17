@@ -1,0 +1,43 @@
+{
+  "_note": "SAMPLE CONTENT for the Construction and Government Projects pages. Edit text, images and lists here.",
+  "construction": {
+    "eyebrow": "Chapter 02 — Construction",
+    "titleSolid": "We build",
+    "titleOutline": "with discipline",
+    "intro": "From excavation to the last coat of paint, our in-house teams deliver residential, commercial and mixed-use buildings with engineering rigour, transparent reporting and finishes that age well.",
+    "image": "https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=1600&q=70",
+    "category": "Construction",
+    "capabilities": [
+      { "title": "Grey structure", "text": "Foundations, RCC frames, masonry and MEP rough-ins executed to approved drawings and inspected at every pour." },
+      { "title": "Turnkey finishing", "text": "Flooring, joinery, façades, fit-out and landscaping — one accountable team from shell to keys." },
+      { "title": "Commercial & mixed-use", "text": "Plazas, offices and mid-rise towers with basements, podium retail and unitised glazing." },
+      { "title": "Project management", "text": "BOQs, procurement, scheduling and weekly site reports so clients always know where their money is." }
+    ],
+    "process": [
+      { "title": "Brief & budget", "text": "Site visit, requirements and a transparent cost plan." },
+      { "title": "Design & approvals", "text": "Architectural and structural drawings, authority approvals." },
+      { "title": "Build", "text": "Disciplined site management with weekly progress reports." },
+      { "title": "Handover", "text": "Snag-free handover, documentation and after-care." }
+    ]
+  },
+  "government": {
+    "eyebrow": "Chapter 03 — Government Projects",
+    "titleSolid": "Public works",
+    "titleOutline": "built to last",
+    "intro": "We deliver roads, drainage, public buildings and civic infrastructure for public-sector clients — to specification, on schedule and with complete documentation for audit.",
+    "image": "https://images.unsplash.com/photo-1516216628859-9bccecab13ca?auto=format&fit=crop&w=1600&q=70",
+    "category": "Government",
+    "capabilities": [
+      { "title": "Roads & highways", "text": "Widening, resurfacing, carpeting and road furniture for urban and arterial routes." },
+      { "title": "Water & drainage", "text": "Storm-water networks, culverts, sewerage and water-supply lines." },
+      { "title": "Public buildings", "text": "Schools, offices, health units and civic service blocks." },
+      { "title": "Compliance & tendering", "text": "Registered contractor documentation, bid preparation and full audit trails." }
+    ],
+    "process": [
+      { "title": "Tender", "text": "Compliant, competitive bids with clear methodology." },
+      { "title": "Mobilise", "text": "Plant, materials and qualified site teams on schedule." },
+      { "title": "Execute", "text": "Quality control, testing and consultant inspections." },
+      { "title": "Complete", "text": "Completion certificates, as-builts and maintenance period." }
+    ]
+  }
+}
